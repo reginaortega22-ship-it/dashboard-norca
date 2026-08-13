@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Prospección | NORCA</title>
+  <meta name="description" content="Dashboard automático de prospección.">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="norca-logo">
+      <span class="norca-logo-text">NORCA</span>
+      <span class="norca-slogan">Agencia de Marketing Digital</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+    <!-- 1. SELECTOR DE BÚSQUEDA -->
+    <section class="norca-card">
+      <h2 class="mb-4">Configurar Próxima Búsqueda</h2>
+      <form id="searchForm" class="search-bar">
+        <div class="form-group">
+          <label for="nicho">Nicho o Industria</label>
+          <input type="text" id="nicho" class="norca-input" placeholder="Ej. Restaurantes, Dentistas..." required>
+        </div>
+        <div class="form-group">
+          <label for="ciudad">Ciudad</label>
+          <input type="text" id="ciudad" class="norca-input" placeholder="Ej. Madrid, Ciudad de México..." required>
+        </div>
+        <button type="submit" class="norca-button-primary" id="btnGuardar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          Guardar selección
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. PROSPECTOS DEL DÍA -->
+    <section class="norca-card">
+      <h2 class="mb-6">Prospectos del Día</h2>
+      
+      <div class="kpis" id="prospectKpis">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Generados</span>
+          <span class="kpi-value" id="kpiTotal">-</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" style="color: #166534;">Enviados</span>
+          <span class="kpi-value" id="kpiEnviados">-</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" style="color: #92400E;">Pendientes</span>
+          <span class="kpi-value" id="kpiPendientes">-</span>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="norca-table">
+          <thead>
+            <tr>
+              <th>Negocio</th>
+              <th>Contacto / Email</th>
+              <th>Señal Detectada</th>
+              <th>Fecha</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="prospectTableBody">
+            <tr>
+              <td colspan="5" class="text-center" style="color: var(--norca-text-subtle);">Cargando prospectos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. MENSAJES DE INSTAGRAM PENDIENTES -->
+    <section class="norca-card">
+      <h2 class="mb-6">Mensajes de Instagram (Envío Manual)</h2>
+      <div class="grid-cards" id="igContainer">
+        <div style="color: var(--norca-text-subtle);">Cargando mensajes...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+    <span id="toastMessage">Guardado</span>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
