@@ -69,8 +69,16 @@ document.addEventListener('DOMContentLoaded', () => {
       Papa.parse(csvText, {
         header: true,
         skipEmptyLines: true,
+        transformHeader: function(h) {
+          // Normaliza cabeceras: elimina espacios extra, minúsculas, quita acentos, cambia espacios por guión bajo
+          let norm = h.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '_');
+          // Limpiar caracteres extraños al inicio (como BOM)
+          norm = norm.replace(/^[^a-z]+/, '');
+          return norm;
+        },
         complete: function(results) {
           const data = results.data;
+          console.log("Primeras 2 filas parseadas (Prospectos):", data.slice(0, 2));
           renderProspects(data);
         }
       });
@@ -132,8 +140,14 @@ document.addEventListener('DOMContentLoaded', () => {
       Papa.parse(csvText, {
         header: true,
         skipEmptyLines: true,
+        transformHeader: function(h) {
+          let norm = h.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '_');
+          norm = norm.replace(/^[^a-z]+/, '');
+          return norm;
+        },
         complete: function(results) {
           const data = results.data;
+          console.log("Primeras 2 filas parseadas (Instagram):", data.slice(0, 2));
           renderInstagramCards(data);
         }
       });
